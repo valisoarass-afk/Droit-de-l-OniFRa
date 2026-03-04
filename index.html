@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mention Droit OniFRa — FJKM Ravelojaona</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0d1b2a;--navy2:#1a2d42;--gold:#c9a84c;--gold2:#e8c97a;
+  --cream:#f5f0e8;--cream2:#ede7d9;--red:#8b1a1a;--muted:#6b7280;
+  --border:#d4c9b0;--white:#ffffff;
+  --l1:#1d4ed8;--l2:#7c3aed;--l3:#065f46;
+  --online:#22c55e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:var(--navy);overflow-x:hidden;}
+
+/* ═══ LOGIN ═══ */
+#login-screen{position:fixed;inset:0;z-index:9999;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-direction:column;overflow-y:auto;padding:1.5rem;}
+.login-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 30%,rgba(201,168,76,.13) 0%,transparent 60%),radial-gradient(ellipse 40% 50% at 20% 70%,rgba(139,26,26,.1) 0%,transparent 60%);}
+.login-seal{position:relative;z-index:1;text-align:center;margin-bottom:1.5rem;}
+.seal-circle{width:80px;height:80px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin:0 auto .8rem;animation:pulseGold 3s ease-in-out infinite;}
+@keyframes pulseGold{0%,100%{box-shadow:0 0 0 6px rgba(201,168,76,.12);}50%{box-shadow:0 0 0 14px rgba(201,168,76,.05);}}
+.login-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--cream);letter-spacing:.04em;}
+.login-title span{color:var(--gold);}
+.login-sub{font-size:.72rem;color:rgba(245,240,232,.45);letter-spacing:.15em;text-transform:uppercase;margin-top:.3rem;}
+.login-box{position:relative;z-index:1;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.25);padding:2rem 2.2rem;width:100%;max-width:430px;backdrop-filter:blur(10px);}
+.login-box h2{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.1rem;font-weight:600;margin-bottom:.3rem;text-align:center;}
+.login-notice{font-size:.73rem;color:rgba(245,240,232,.4);text-align:center;margin-bottom:1.4rem;border-bottom:1px solid rgba(201,168,76,.15);padding-bottom:.9rem;}
+.form-field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.9rem;}
+.form-field label{font-size:.67rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,240,232,.5);}
+.form-field input,.form-field select{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.2);padding:.68rem .9rem;color:var(--cream);font-family:'Source Sans 3',sans-serif;font-size:.88rem;outline:none;transition:border-color .25s;}
+.form-field input:focus{border-color:var(--gold);}
+.form-field input::placeholder{color:rgba(245,240,232,.22);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.login-year-select{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1.1rem;}
+.year-btn{padding:.52rem .3rem;border:1px solid rgba(201,168,76,.2);background:rgba(255,255,255,.04);color:rgba(245,240,232,.6);font-size:.7rem;letter-spacing:.05em;text-align:center;cursor:pointer;transition:all .2s;font-family:'Source Sans 3',sans-serif;}
+.year-btn:hover,.year-btn.active{background:rgba(201,168,76,.15);border-color:var(--gold);color:var(--gold);}
+.login-btn{width:100%;padding:.82rem;background:var(--gold);border:none;color:var(--navy);font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;letter-spacing:.08em;cursor:pointer;transition:all .25s;text-transform:uppercase;}
+.login-btn:hover{background:var(--gold2);}
+.login-error{color:#f87171;font-size:.78rem;text-align:center;margin-top:.6rem;display:none;padding:.5rem;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.2);}
+.pwd-hint{font-size:.72rem;color:rgba(201,168,76,.55);text-align:center;margin-top:.8rem;line-height:1.6;font-family:'Lora',serif;font-style:italic;}
+.email-auto-note{font-size:.7rem;color:rgba(245,240,232,.25);text-align:center;margin-top:.5rem;}
+
+/* ═══ APP ═══ */
+#app{display:none;flex-direction:column;min-height:100vh;}
+.topbar{position:fixed;top:0;width:100%;z-index:500;height:56px;background:var(--navy);border-bottom:2px solid var(--gold);display:flex;align-items:center;padding:0 2%;gap:1rem;}
+.topbar-logo{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--cream);white-space:nowrap;}
+.topbar-logo span{color:var(--gold);}
+.topbar-motto{font-family:'Lora',serif;font-style:italic;font-size:.7rem;color:rgba(245,240,232,.38);border-left:1px solid rgba(201,168,76,.25);padding-left:.8rem;}
+.topbar-spacer{flex:1;}
+.user-badge{display:flex;align-items:center;gap:.5rem;}
+.user-avatar-top{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--red));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);font-size:.75rem;border:2px solid var(--gold);overflow:hidden;flex-shrink:0;}
+.user-avatar-top img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.user-name-top{font-size:.78rem;color:var(--cream);}
+.user-year-top{font-size:.62rem;color:var(--gold);}
+.logout-btn{background:none;border:1px solid rgba(201,168,76,.3);color:rgba(245,240,232,.5);padding:.25rem .55rem;font-size:.68rem;cursor:pointer;letter-spacing:.08em;transition:all .2s;}
+.logout-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ═══ TABS ═══ */
+.tabs-nav{position:fixed;top:56px;width:100%;z-index:400;background:var(--navy2);border-bottom:1px solid rgba(201,168,76,.18);display:flex;overflow-x:auto;scrollbar-width:none;}
+.tabs-nav::-webkit-scrollbar{display:none;}
+.tab-btn{padding:0 1rem;height:40px;border:none;background:none;color:rgba(245,240,232,.42);font-family:'Source Sans 3',sans-serif;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:all .2s;border-bottom:2px solid transparent;display:flex;align-items:center;gap:.35rem;}
+.tab-btn:hover{color:var(--gold2);}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-badge{background:var(--red);color:#fff;border-radius:50%;width:14px;height:14px;font-size:.56rem;display:flex;align-items:center;justify-content:center;}
+.content{margin-top:96px;}
+.tab-panel{display:none;padding:1.4rem 3%;}
+.tab-panel.active{display:block;}
+
+/* ═══ COMMON ═══ */
+.card{background:var(--white);border:1px solid var(--border);padding:1.3rem;}
+.card-title{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:600;color:var(--navy);padding-bottom:.65rem;border-bottom:1px solid var(--border);margin-bottom:.9rem;display:flex;align-items:center;justify-content:space-between;}
+.card-title-left{display:flex;align-items:center;gap:.4rem;}
+.card-title-left::before{content:'§';color:var(--gold);}
+.btn-primary{background:var(--navy);color:var(--cream);border:none;padding:.55rem 1.2rem;font-family:'Playfair Display',serif;font-size:.8rem;font-weight:600;cursor:pointer;letter-spacing:.07em;transition:all .2s;}
+.btn-primary:hover{background:var(--gold);color:var(--navy);}
+.btn-gold{background:var(--gold);color:var(--navy);border:none;padding:.55rem 1.2rem;font-family:'Playfair Display',serif;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-gold:hover{background:var(--gold2);}
+.btn-outline{background:transparent;color:var(--navy);border:1px solid var(--border);padding:.5rem 1rem;font-size:.76rem;cursor:pointer;transition:all .2s;font-family:'Source Sans 3',sans-serif;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-sm{font-size:.68rem;padding:.3rem .65rem;border:1px solid var(--border);background:none;cursor:pointer;color:var(--muted);transition:all .2s;font-family:'Source Sans 3',sans-serif;}
+.btn-sm:hover{border-color:var(--gold);color:var(--gold);}
+.btn-sm.danger:hover{border-color:#ef4444;color:#ef4444;}
+.edit-input{background:var(--cream);border:1px solid var(--border);padding:.62rem .82rem;font-family:'Source Sans 3',sans-serif;font-size:.87rem;color:var(--navy);outline:none;transition:border-color .2s;width:100%;resize:vertical;}
+.edit-input:focus{border-color:var(--gold);}
+.section-tag{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;display:flex;align-items:center;gap:.55rem;}
+.section-tag::before{content:'';display:block;width:14px;height:1px;background:var(--gold);}
+
+/* ═══ HERO ACCUEIL ═══ */
+.hero-banner{background:var(--navy);padding:2.2rem 2.5rem;margin-bottom:1.3rem;position:relative;overflow:hidden;border-left:4px solid var(--gold);}
+.hero-banner::before{content:'⚖';position:absolute;right:2rem;top:50%;transform:translateY(-50%);font-size:6rem;opacity:.04;}
+.hero-tag{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;}
+.hero-banner h1{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2.8vw,2.2rem);font-weight:700;color:var(--cream);line-height:1.2;}
+.hero-banner h1 em{font-style:italic;color:var(--gold);}
+.hero-banner p{margin-top:.7rem;color:rgba(245,240,232,.58);font-size:.9rem;line-height:1.7;max-width:480px;}
+.hero-rule{font-family:'Lora',serif;font-style:italic;font-size:.8rem;color:var(--gold);margin-top:1rem;padding-top:.7rem;border-top:1px solid rgba(201,168,76,.18);}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;background:var(--border);margin-bottom:1.3rem;}
+.stat-card{background:var(--white);padding:1rem;text-align:center;}
+.stat-number{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--navy);}
+.stat-label{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.15rem;}
+.home-grid{display:grid;grid-template-columns:2fr 1fr;gap:1.1rem;}
+@media(max-width:800px){.home-grid{grid-template-columns:1fr;}}
+
+/* ACTU */
+.actu-item{display:flex;gap:.75rem;padding:.75rem 0;border-bottom:1px dotted var(--border);align-items:flex-start;}
+.actu-item:last-child{border-bottom:none;}
+.actu-date{min-width:42px;text-align:center;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--gold);line-height:1.1;}
+.actu-date span{display:block;font-size:.58rem;font-family:'Source Sans 3',sans-serif;text-transform:uppercase;color:var(--muted);font-weight:400;}
+.actu-tag{display:inline-block;padding:.1rem .42rem;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(13,27,42,.07);color:var(--navy);margin-bottom:.18rem;}
+.actu-title-text{font-size:.83rem;font-weight:600;color:var(--navy);}
+.actu-desc-text{font-size:.76rem;color:var(--muted);line-height:1.5;margin-top:.12rem;}
+
+/* MEMBRES EN LIGNE */
+.members-list{display:flex;flex-direction:column;gap:.45rem;}
+.member-item{display:flex;align-items:center;gap:.65rem;padding:.5rem .6rem;border:1px solid transparent;transition:border-color .2s;cursor:pointer;}
+.member-item:hover{border-color:var(--border);background:var(--cream);}
+.m-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:.75rem;color:var(--white);flex-shrink:0;overflow:hidden;}
+.m-av img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.m-name{font-size:.8rem;font-weight:500;color:var(--navy);}
+.m-year{font-size:.66rem;color:var(--muted);}
+.m-dot-on{width:7px;height:7px;border-radius:50%;background:var(--online);margin-left:auto;flex-shrink:0;}
+.m-dot-off{width:7px;height:7px;border-radius:50%;background:#d1d5db;margin-left:auto;flex-shrink:0;}
+
+/* ═══ FORUM ═══ */
+.forum-header{padding:1.1rem 1.4rem;margin-bottom:1.1rem;border-left:4px solid;}
+.forum-header.l1{border-color:var(--l1);background:rgba(29,78,216,.05);}
+.forum-header.l2{border-color:var(--l2);background:rgba(124,58,237,.05);}
+.forum-header.l3{border-color:var(--l3);background:rgba(6,95,70,.05);}
+.forum-header h2{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;}
+.forum-header p{font-size:.83rem;color:var(--muted);margin-top:.3rem;line-height:1.5;}
+.year-pill{display:inline-block;padding:.2rem .65rem;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid;margin-bottom:.65rem;font-weight:600;}
+.l1 .year-pill{border-color:var(--l1);color:var(--l1);}
+.l2 .year-pill{border-color:var(--l2);color:var(--l2);}
+.l3 .year-pill{border-color:var(--l3);color:var(--l3);}
+.new-topic-bar{background:var(--white);border:1px solid var(--border);padding:.9rem 1.1rem;margin-bottom:.9rem;display:flex;gap:.7rem;align-items:flex-end;flex-wrap:wrap;}
+.new-topic-bar input,.new-topic-bar select{background:var(--cream);border:1px solid var(--border);padding:.58rem .78rem;font-family:'Source Sans 3',sans-serif;font-size:.83rem;color:var(--navy);outline:none;transition:border-color .2s;}
+.new-topic-bar input:focus,.new-topic-bar select:focus{border-color:var(--gold);}
+.f-title{flex:1;min-width:180px;}
+.f-cat{min-width:150px;}
+.topic-table{width:100%;border-collapse:collapse;background:var(--white);}
+.topic-table th{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:.65rem .9rem;text-align:left;border-bottom:2px solid var(--border);background:var(--cream2);}
+.topic-table td{padding:.8rem .9rem;border-bottom:1px solid var(--border);font-size:.83rem;vertical-align:top;}
+.topic-table tr:last-child td{border-bottom:none;}
+.topic-table tr:hover td{background:var(--cream);}
+.topic-title-cell{font-weight:600;color:var(--navy);display:flex;align-items:flex-start;gap:.38rem;cursor:pointer;}
+.topic-title-cell::before{content:'▸';color:var(--gold);font-size:.62rem;margin-top:.22rem;flex-shrink:0;}
+.topic-meta{font-size:.7rem;color:var(--muted);margin-top:.12rem;}
+.replies-badge{background:var(--cream2);color:var(--navy);padding:.15rem .42rem;font-size:.68rem;font-weight:600;}
+.topic-actions{display:flex;gap:.35rem;margin-top:.35rem;}
+
+/* ═══ MODAL TOPIC ═══ */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,.62);align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--white);width:100%;max-width:660px;max-height:88vh;overflow-y:auto;border:1px solid var(--border);display:flex;flex-direction:column;}
+.modal-header{padding:.9rem 1.3rem;background:var(--navy);display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold);flex-shrink:0;}
+.modal-header h3{font-family:'Playfair Display',serif;color:var(--cream);font-size:.95rem;font-weight:700;}
+.modal-close{background:none;border:none;color:rgba(245,240,232,.55);font-size:1.2rem;cursor:pointer;}
+.modal-close:hover{color:var(--gold);}
+.modal-body{padding:1.2rem;flex:1;}
+.reply-item{padding:.75rem;border:1px solid var(--border);margin-bottom:.6rem;position:relative;}
+.reply-author{font-size:.73rem;font-weight:600;color:var(--navy);margin-bottom:.28rem;}
+.reply-year-tag{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.08rem .38rem;border:1px solid var(--border);color:var(--muted);margin-left:.4rem;}
+.reply-text{font-size:.86rem;color:var(--navy);line-height:1.62;}
+.reply-time{font-size:.66rem;color:var(--muted);margin-top:.28rem;}
+.reply-actions{position:absolute;top:.55rem;right:.55rem;display:flex;gap:.3rem;}
+.reply-form{margin-top:.9rem;border-top:1px solid var(--border);padding-top:.9rem;display:flex;flex-direction:column;gap:.55rem;}
+.reply-form textarea{border:1px solid var(--border);padding:.65rem;font-family:'Source Sans 3',sans-serif;font-size:.86rem;resize:vertical;outline:none;background:var(--cream);}
+.reply-form textarea:focus{border-color:var(--gold);}
+
+/* ═══ MESSAGERIE STYLE MESSENGER ═══ */
+#panel-messages{padding:.8rem 2%;}
+.msg-layout{display:flex;height:calc(100vh - 144px);border:1px solid var(--border);background:var(--white);}
+.conv-sidebar{width:265px;min-width:200px;border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;}
+.conv-sidebar-head{padding:.8rem .95rem;border-bottom:1px solid var(--border);background:var(--cream2);}
+.conv-sidebar-head h3{font-family:'Playfair Display',serif;font-size:.88rem;font-weight:700;color:var(--navy);}
+.conv-search-box{margin-top:.45rem;display:flex;align-items:center;border:1px solid var(--border);background:var(--white);}
+.conv-search-box input{flex:1;border:none;padding:.38rem .6rem;font-size:.78rem;font-family:'Source Sans 3',sans-serif;outline:none;background:none;color:var(--navy);}
+.conv-search-box span{padding:0 .55rem;color:var(--muted);font-size:.8rem;}
+.conv-list{flex:1;overflow-y:auto;}
+.conv-item{display:flex;align-items:center;gap:.6rem;padding:.75rem .88rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;position:relative;}
+.conv-item:hover,.conv-item.active{background:var(--cream);}
+.conv-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);}
+.conv-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:.82rem;color:var(--white);flex-shrink:0;position:relative;overflow:hidden;}
+.conv-av img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.conv-online-dot{position:absolute;bottom:1px;right:1px;width:9px;height:9px;border-radius:50%;background:var(--online);border:2px solid var(--white);}
+.conv-info{flex:1;min-width:0;}
+.conv-name{font-size:.8rem;font-weight:600;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.conv-preview{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.08rem;}
+.conv-meta{display:flex;flex-direction:column;align-items:flex-end;gap:.2rem;flex-shrink:0;}
+.conv-time{font-size:.63rem;color:var(--muted);}
+.conv-unread-badge{background:var(--navy);color:#fff;border-radius:10px;padding:.05rem .38rem;font-size:.6rem;font-weight:700;}
+/* CHAT AREA */
+.chat-area{flex:1;display:flex;flex-direction:column;min-width:0;}
+.chat-placeholder{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;color:var(--muted);}
+.chat-header{padding:.75rem 1.05rem;border-bottom:1px solid var(--border);background:var(--cream2);display:flex;align-items:center;gap:.7rem;flex-shrink:0;}
+.ch-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:.8rem;color:var(--white);overflow:hidden;flex-shrink:0;}
+.ch-av img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.ch-name{font-size:.86rem;font-weight:700;color:var(--navy);}
+.ch-status{font-size:.68rem;color:var(--online);}
+.ch-year{margin-left:auto;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+.chat-messages-area{flex:1;overflow-y:auto;padding:.95rem;display:flex;flex-direction:column;gap:.65rem;background:var(--cream);}
+.msg-day-sep{text-align:center;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.6rem;margin:.3rem 0;}
+.msg-day-sep::before,.msg-day-sep::after{content:'';flex:1;height:1px;background:var(--border);}
+.msg-grp{display:flex;flex-direction:column;gap:.22rem;}
+.msg-grp.me{align-items:flex-end;}
+.msg-grp.other{align-items:flex-start;}
+.msg-grp-name{font-size:.66rem;color:var(--muted);padding:0 .7rem;}
+.msg-bubble{max-width:64%;padding:.62rem .88rem;font-size:.84rem;line-height:1.55;word-break:break-word;}
+.msg-grp.me .msg-bubble{background:var(--navy);color:var(--cream);border-radius:16px 16px 2px 16px;}
+.msg-grp.other .msg-bubble{background:var(--white);color:var(--navy);border-radius:16px 16px 16px 2px;border:1px solid var(--border);}
+.msg-time{font-size:.61rem;color:rgba(245,240,232,.38);margin-top:.22rem;}
+.msg-grp.other .msg-time{color:var(--muted);}
+.msg-img-preview{max-width:190px;border-radius:8px;cursor:pointer;display:block;margin-top:.25rem;}
+.msg-typing{display:flex;align-items:center;gap:.35rem;padding:.5rem .7rem;font-size:.75rem;color:var(--muted);font-style:italic;}
+.typing-dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);animation:typingDot 1.2s infinite;}
+.typing-dots span:nth-child(2){animation-delay:.2s;}
+.typing-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes typingDot{0%,80%,100%{opacity:.3;transform:scale(.8);}40%{opacity:1;transform:scale(1);}}
+.chat-input-wrap{padding:.65rem .88rem;border-top:1px solid var(--border);background:var(--white);flex-shrink:0;}
+.chat-input-row{display:flex;align-items:flex-end;gap:.45rem;}
+.chat-input-field{flex:1;border:1px solid var(--border);padding:.58rem .82rem;font-family:'Source Sans 3',sans-serif;font-size:.83rem;resize:none;outline:none;transition:border-color .2s;max-height:88px;background:var(--cream);border-radius:18px;color:var(--navy);}
+.chat-input-field:focus{border-color:var(--gold);}
+.chat-tool-btn{width:33px;height:33px;border:1px solid var(--border);background:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;font-size:.88rem;flex-shrink:0;transition:all .2s;}
+.chat-tool-btn:hover{border-color:var(--gold);}
+.chat-send-btn{width:33px;height:33px;background:var(--navy);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;font-size:.82rem;flex-shrink:0;transition:background .2s;color:#fff;}
+.chat-send-btn:hover{background:var(--gold);}
+#img-upload-chat{display:none;}
+
+/* ═══ PROFIL MODAL ═══ */
+.profil-modal-overlay{display:none;position:fixed;inset:0;z-index:8500;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:1rem;}
+.profil-modal-overlay.open{display:flex;}
+.profil-modal-box{background:var(--white);width:100%;max-width:440px;border:1px solid var(--border);}
+.profil-modal-header{background:var(--navy);padding:1rem 1.3rem;border-bottom:2px solid var(--gold);display:flex;align-items:center;justify-content:space-between;}
+.profil-modal-header h3{font-family:'Playfair Display',serif;color:var(--cream);font-size:.95rem;}
+.profil-modal-body{padding:1.3rem;}
+.pm-avatar-lg{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.5rem;color:var(--navy);border:3px solid var(--gold);margin:0 auto .9rem;overflow:hidden;}
+.pm-avatar-lg img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.pm-field{display:flex;padding:.55rem 0;border-bottom:1px dotted var(--border);}
+.pm-field:last-child{border-bottom:none;}
+.pm-label{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:100px;}
+.pm-value{font-size:.86rem;color:var(--navy);}
+
+/* ═══ RESSOURCES ═══ */
+.resources-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;flex-wrap:wrap;gap:.7rem;}
+.res-tabs{display:flex;gap:.4rem;flex-wrap:wrap;}
+.res-tab{padding:.4rem .9rem;border:1px solid var(--border);background:none;font-size:.75rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:'Source Sans 3',sans-serif;}
+.res-tab.active,.res-tab:hover{background:var(--navy);color:var(--cream);border-color:var(--navy);}
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.9rem;}
+.resource-card{background:var(--white);border:1px solid var(--border);padding:1.1rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.resource-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .3s;}
+.resource-card:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.07);}
+.resource-card:hover::after{width:100%;}
+.res-icon{font-size:1.5rem;margin-bottom:.65rem;}
+.res-title{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:600;color:var(--navy);margin-bottom:.28rem;}
+.res-meta{font-size:.71rem;color:var(--muted);}
+.res-year-tag{display:inline-block;margin-top:.45rem;padding:.1rem .42rem;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border);color:var(--muted);}
+
+/* ═══ LEÇON MODAL ═══ */
+.lesson-modal{display:none;position:fixed;inset:0;z-index:9100;background:rgba(0,0,0,.78);align-items:flex-start;justify-content:center;padding:1rem;overflow-y:auto;}
+.lesson-modal.open{display:flex;}
+.lesson-box{background:var(--white);width:100%;max-width:820px;margin:auto;border:1px solid var(--border);}
+.lesson-header{background:var(--navy);padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold);}
+.lesson-header h2{font-family:'Playfair Display',serif;color:var(--cream);font-size:1rem;}
+.lesson-close{background:none;border:none;color:rgba(245,240,232,.55);font-size:1.3rem;cursor:pointer;}
+.lesson-close:hover{color:var(--gold);}
+.lesson-content{padding:1.8rem;}
+.lesson-sec{margin-bottom:1.8rem;padding-bottom:1.4rem;border-bottom:1px dotted var(--border);}
+.lesson-sec:last-child{border-bottom:none;margin-bottom:0;}
+.lesson-sec h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.75rem;padding-left:.75rem;border-left:3px solid var(--gold);}
+.lesson-sec p{font-size:.88rem;line-height:1.82;color:var(--navy);margin-bottom:.65rem;}
+.lesson-sec ul{padding-left:1.1rem;display:flex;flex-direction:column;gap:.38rem;}
+.lesson-sec ul li{font-size:.86rem;line-height:1.68;color:var(--navy);}
+.lesson-sec ul li::marker{color:var(--gold);}
+.lesson-def{background:var(--cream2);border-left:3px solid var(--gold);padding:.75rem .95rem;margin:.75rem 0;font-family:'Lora',serif;font-style:italic;font-size:.88rem;}
+.lesson-article{background:rgba(13,27,42,.04);border:1px solid var(--border);padding:.65rem .95rem;margin:.55rem 0;font-size:.8rem;color:var(--muted);}
+.lesson-article strong{color:var(--navy);font-size:.82rem;}
+.lesson-nav{display:flex;justify-content:space-between;padding:.9rem 1.5rem;background:var(--cream2);border-top:1px solid var(--border);}
+
+/* ═══ PROFIL PAGE ═══ */
+.profile-card{background:var(--white);border:1px solid var(--border);max-width:580px;margin:0 auto;}
+.profile-header{background:var(--navy);padding:1.6rem;display:flex;gap:1.1rem;align-items:center;border-bottom:3px solid var(--gold);}
+.profile-big-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.5rem;color:var(--navy);background:linear-gradient(135deg,var(--gold),var(--gold2));border:3px solid var(--gold);flex-shrink:0;position:relative;cursor:pointer;overflow:hidden;}
+.profile-big-av img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:50%;}
+.profile-body{padding:1.2rem;}
+.profile-field{display:flex;align-items:flex-start;gap:.9rem;padding:.72rem 0;border-bottom:1px dotted var(--border);}
+.profile-field:last-child{border-bottom:none;}
+.pf-label{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:105px;padding-top:.13rem;}
+.pf-value{font-size:.86rem;color:var(--navy);}
+.profile-edit-btn{display:block;width:100%;padding:.72rem;background:var(--navy);color:var(--cream);border:none;font-family:'Playfair Display',serif;font-size:.85rem;font-weight:600;cursor:pointer;text-align:center;letter-spacing:.08em;transition:background .2s;margin-top:1.1rem;}
+.profile-edit-btn:hover{background:var(--gold);color:var(--navy);}
+
+/* ═══ À PROPOS ═══ */
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
+@media(max-width:680px){.about-layout{grid-template-columns:1fr;}}
+.about-seal-card{background:var(--navy);color:var(--cream);padding:1.8rem;display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid rgba(201,168,76,.28);}
+.big-seal{font-size:3.8rem;margin-bottom:1rem;border:2px solid var(--gold);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;}
+.about-seal-card h2{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--gold);}
+.about-seal-card p{font-size:.8rem;color:rgba(245,240,232,.58);margin-top:.38rem;line-height:1.65;}
+.motto-text{font-family:'Lora',serif;font-style:italic;font-size:.9rem;color:var(--gold2);margin:1.1rem 0;padding:.85rem;border-top:1px solid rgba(201,168,76,.18);border-bottom:1px solid rgba(201,168,76,.18);}
+.info-block{background:var(--white);border:1px solid var(--border);padding:1rem;margin-bottom:.9rem;}
+.info-block h3{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:.65rem;padding-bottom:.38rem;border-bottom:1px solid var(--border);}
+.info-list{list-style:none;display:flex;flex-direction:column;gap:.42rem;}
+.info-list li{font-size:.8rem;color:var(--muted);display:flex;align-items:flex-start;gap:.48rem;line-height:1.5;}
+.info-list li::before{content:'◆';color:var(--gold);font-size:.43rem;margin-top:.36rem;flex-shrink:0;}
+.cdr{display:flex;align-items:center;gap:.65rem;padding:.52rem 0;border-bottom:1px dotted var(--border);}
+.cdr:last-child{border-bottom:none;}
+.cdr-icon{font-size:.95rem;}
+.cdr strong{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.cdr span{font-size:.83rem;color:var(--navy);}
+
+/* ═══ IMAGE FULLSCREEN ═══ */
+.img-modal{display:none;position:fixed;inset:0;z-index:9800;background:rgba(0,0,0,.9);align-items:center;justify-content:center;}
+.img-modal.open{display:flex;}
+.img-modal img{max-width:90vw;max-height:90vh;border:2px solid var(--gold);}
+.img-modal-close{position:absolute;top:1rem;right:1.3rem;font-size:1.7rem;color:var(--cream);cursor:pointer;}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:1.3rem;right:1.3rem;z-index:9900;background:var(--navy);color:var(--cream);border-left:3px solid var(--gold);padding:.72rem 1.1rem;font-size:.8rem;max-width:300px;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;line-height:1.5;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--border);}
+::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+@media(max-width:600px){.conv-sidebar{width:52px;min-width:52px;}.conv-info,.conv-meta,.conv-sidebar-head h3,.conv-search-box{display:none;}.conv-item{justify-content:center;padding:.65rem 0;}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-seal">
+    <div class="seal-circle">⚖</div>
+    <div class="login-title">Mention <span>Droit</span> OniFRa</div>
+    <div class="login-sub">Université FJKM Ravelojaona · Moramanga</div>
+  </div>
+  <div class="login-box">
+    <h2>Accès Étudiant</h2>
+    <p class="login-notice">Réservé exclusivement aux étudiants inscrits en Licence de Droit</p>
+    <div class="field-row">
+      <div class="form-field"><label>Prénom</label><input type="text" id="inp-prenom" placeholder="Jean"/></div>
+      <div class="form-field"><label>Nom</label><input type="text" id="inp-nom" placeholder="Rakoto"/></div>
+    </div>
+    <div class="form-field"><label>Numéro étudiant</label><input type="text" id="inp-num" placeholder="Ex: 2024-DRT-001"/></div>
+    <div class="form-field"><label>Niveau de Licence</label>
+      <div class="login-year-select">
+        <div class="year-btn" data-year="L1" onclick="selectYear(this)">L1 — 1ère</div>
+        <div class="year-btn" data-year="L2" onclick="selectYear(this)">L2 — 2ème</div>
+        <div class="year-btn" data-year="L3" onclick="selectYear(this)">L3 — 3ème</div>
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Mot de passe (format : A-0000)</label>
+      <input type="password" id="inp-pass" placeholder="Ex: A-0332" maxlength="6"/>
+    </div>
+    <button class="login-btn" onclick="doLogin()">Se connecter</button>
+    <div class="login-error" id="login-error">Erreur de connexion.</div>
+    <div class="pwd-hint">Format mot de passe : une lettre (A–Z), un tiret, quatre chiffres<br/>Exemple : <strong style="color:var(--gold);">B-1247</strong> ou <strong style="color:var(--gold);">D-0332</strong></div>
+    <div class="email-auto-note">📧 Votre connexion sera automatiquement signalée à l'administrateur</div>
+  </div>
+</div>
+
+<!-- ═══════════ APP ═══════════ -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-logo">Mention <span>Droit</span> · OniFRa</div>
+    <div class="topbar-motto">« Justitia et Veritas »</div>
+    <div class="topbar-spacer"></div>
+    <div class="user-badge">
+      <div class="user-avatar-top" id="top-av"><span id="top-av-txt">RK</span></div>
+      <div><div class="user-name-top" id="top-name">Étudiant</div><div class="user-year-top" id="top-year">L1</div></div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">✕ Quitter</button>
+  </div>
+
+  <div class="tabs-nav">
+    <button class="tab-btn active" onclick="showTab('accueil',this)">🏛 Accueil</button>
+    <button class="tab-btn" onclick="showTab('l1',this)">📘 L1</button>
+    <button class="tab-btn" onclick="showTab('l2',this)">📗 L2</button>
+    <button class="tab-btn" onclick="showTab('l3',this)">📙 L3</button>
+    <button class="tab-btn" id="tab-msg-btn" onclick="showTab('messages',this)">💬 Messagerie <span class="tab-badge" id="msg-badge" style="display:none">0</span></button>
+    <button class="tab-btn" onclick="showTab('ressources',this)">📚 Ressources</button>
+    <button class="tab-btn" onclick="showTab('apropos',this)">ℹ À propos</button>
+    <button class="tab-btn" onclick="showTab('profil',this)">👤 Mon Profil</button>
+  </div>
+
+  <div class="content">
+
+    <!-- ACCUEIL -->
+    <div class="tab-panel active" id="panel-accueil">
+      <div class="hero-banner">
+        <div class="hero-tag">Mention Droit · Université FJKM Ravelojaona · Moramanga, Madagascar</div>
+        <h1>Bienvenue sur la plateforme <em>OniFRa Droit</em></h1>
+        <p>L'espace de rencontre et d'entraide de tous les étudiants de Droit de l'Université FJKM Ravelojaona. Le savoir juridique se partage, les liens se construisent.</p>
+        <div class="hero-rule">« Le droit est la plus forte des forces, et la justice la plus belle des vertus »</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-number">⚖</div><div class="stat-label">Faculté de Droit</div></div>
+        <div class="stat-card"><div class="stat-number" style="color:var(--l1)">L1</div><div class="stat-label">Beaucoup</div></div>
+        <div class="stat-card"><div class="stat-number" style="color:var(--l2)">L2</div><div class="stat-label">Beaucoup</div></div>
+        <div class="stat-card"><div class="stat-number" style="color:var(--l3)">L3</div><div class="stat-label">Beaucoup</div></div>
+        <div class="stat-card"><div class="stat-number" id="connected-count">1</div><div class="stat-label">Connectés</div></div>
+      </div>
+      <div class="home-grid">
+        <!-- ACTUALITES MODIFIABLES -->
+        <div class="card">
+          <div class="card-title">
+            <div class="card-title-left">Actualités & Annonces</div>
+            <button class="btn-sm" onclick="openAddActu()">+ Ajouter</button>
+          </div>
+          <div id="actu-list"></div>
+        </div>
+        <!-- MEMBRES EN LIGNE -->
+        <div class="card">
+          <div class="card-title"><div class="card-title-left">Membres connectés</div><span id="online-count-badge" style="font-size:.7rem;color:var(--online);font-family:'Source Sans 3',sans-serif;font-weight:500;">● 1 en ligne</span></div>
+          <div class="members-list" id="members-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- L1 -->
+    <div class="tab-panel" id="panel-l1">
+      <div class="forum-header l1"><span class="year-pill">L1 · 1ère Année</span><h2>Forum — Première Année de Droit</h2><p>Introduction au Droit · Droit Constitutionnel · Méthodologie · Institutions</p></div>
+      <div id="forum-l1"></div>
+    </div>
+
+    <!-- L2 -->
+    <div class="tab-panel" id="panel-l2">
+      <div class="forum-header l2"><span class="year-pill">L2 · 2ème Année</span><h2>Forum — Deuxième Année de Droit</h2><p>Droit des Obligations · Procédure Civile · Droit Pénal · Droit Administratif</p></div>
+      <div id="forum-l2"></div>
+    </div>
+
+    <!-- L3 -->
+    <div class="tab-panel" id="panel-l3">
+      <div class="forum-header l3"><span class="year-pill">L3 · 3ème Année</span><h2>Forum — Troisième Année de Droit</h2><p>Droit du Travail · DIP · Droit des Sociétés · Contrats Spéciaux · Stage</p></div>
+      <div id="forum-l3"></div>
+    </div>
+
+    <!-- MESSAGERIE -->
+    <div class="tab-panel" id="panel-messages">
+      <div class="msg-layout">
+        <div class="conv-sidebar">
+          <div class="conv-sidebar-head">
+            <h3>💬 Messages</h3>
+            <div class="conv-search-box"><span>🔍</span><input type="text" placeholder="Rechercher..." oninput="filterConvs(this.value)"/></div>
+          </div>
+          <div class="conv-list" id="conv-list"></div>
+        </div>
+        <div class="chat-area">
+          <div class="chat-placeholder" id="chat-placeholder">
+            <div style="font-size:2.5rem;">⚖</div>
+            <div style="font-family:'Playfair Display',serif;font-size:.98rem;color:var(--navy);">Sélectionnez une conversation</div>
+            <div style="font-size:.8rem;text-align:center;max-width:220px;line-height:1.6;">Cliquez sur un étudiant pour commencer à échanger.</div>
+          </div>
+          <div id="chat-active" style="display:none;flex:1;flex-direction:column;min-width:0;">
+            <div class="chat-header">
+              <div class="ch-av" id="ch-av"><span id="ch-av-txt">MR</span></div>
+              <div><div class="ch-name" id="ch-name">Mihaja</div><div class="ch-status" id="ch-status">● En ligne</div></div>
+              <div class="ch-year" id="ch-year">L1</div>
+            </div>
+            <div class="chat-messages-area" id="chat-messages"></div>
+            <div class="chat-input-wrap">
+              <div class="chat-input-row">
+                <label for="img-upload-chat" class="chat-tool-btn" title="Envoyer une image">📎</label>
+                <input type="file" id="img-upload-chat" accept="image/*" onchange="sendImage(this)"/>
+                <textarea class="chat-input-field" id="chat-input" rows="1" placeholder="Écrivez votre message..." onkeydown="handleMsgKey(event)" oninput="autoResizeInput(this)"></textarea>
+                <button class="chat-send-btn" onclick="sendMessage()">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESSOURCES -->
+    <div class="tab-panel" id="panel-ressources">
+      <div class="resources-header">
+        <div><div class="section-tag">Bibliothèque juridique</div><h2 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;">Ressources & Leçons</h2></div>
+        <div class="res-tabs">
+          <button class="res-tab active" onclick="filterRes('all',this)">Tout</button>
+          <button class="res-tab" onclick="filterRes('L1',this)">L1</button>
+          <button class="res-tab" onclick="filterRes('L2',this)">L2</button>
+          <button class="res-tab" onclick="filterRes('L3',this)">L3</button>
+        </div>
+      </div>
+      <div class="resources-grid" id="resources-grid"></div>
+    </div>
+
+    <!-- À PROPOS -->
+    <div class="tab-panel" id="panel-apropos">
+      <div class="about-layout">
+        <div class="about-seal-card">
+          <div class="big-seal">⚖</div>
+          <h2>Mention Droit — OniFRa</h2>
+          <p>Communauté de tous les étudiants de Droit de l'Université FJKM Ravelojaona</p>
+          <div class="motto-text">« Le droit est la plus forte des forces, et la justice la plus belle des vertus »</div>
+          <p style="font-size:.76rem;color:rgba(245,240,232,.38);line-height:1.7;">Université FJKM Ravelojaona<br/>Moramanga, Madagascar</p>
+        </div>
+        <div>
+          <div class="info-block"><h3>À propos</h3><ul class="info-list"><li>La Mention Droit forme aux fondements du droit malgache et international sur 3 années (L1, L2, L3).</li><li>La plateforme OniFRa est réservée aux étudiants inscrits en Licence de Droit.</li><li>Les étudiants peuvent échanger, partager des ressources et accéder aux leçons en ligne.</li></ul></div>
+          <div class="info-block"><h3>Nos valeurs</h3><ul class="info-list"><li><strong>Justice</strong> — Équité entre tous les membres</li><li><strong>Entraide</strong> — Solidarité entre L1, L2 et L3</li><li><strong>Excellence</strong> — Engagement vers la réussite</li><li><strong>Intégrité</strong> — Honnêteté intellectuelle</li></ul></div>
+          <div class="info-block"><h3>Contact</h3>
+            <div class="cdr"><div class="cdr-icon">📞</div><div><strong>Téléphone</strong><span>+261 38 86 068 74 / +261 38 21 250 90</span></div></div>
+            <div class="cdr"><div class="cdr-icon">📍</div><div><strong>Adresse</strong><span>Moramanga, Madagascar</span></div></div>
+            <div class="cdr"><div class="cdr-icon">📧</div><div><strong>Email Admin</strong><span>valisoarass@gmail.com</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFIL -->
+    <div class="tab-panel" id="panel-profil">
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="profile-big-av" onclick="document.getElementById('av-upload').click()" title="Changer photo">
+            <span id="pav-txt">RK</span>
+            <img id="pav-img" src="" alt="" style="display:none;"/>
+            <div style="position:absolute;bottom:0;right:0;width:19px;height:19px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.55rem;border:2px solid var(--navy);">📷</div>
+          </div>
+          <input type="file" id="av-upload" accept="image/*" style="display:none;" onchange="changeAvatar(this)"/>
+          <div>
+            <h2 id="prf-name" style="font-family:'Playfair Display',serif;color:var(--cream);font-size:1.25rem;">Étudiant</h2>
+            <p id="prf-level" style="font-size:.78rem;color:rgba(245,240,232,.58);margin-top:.28rem;">L1 — Mention Droit</p>
+            <p style="font-size:.7rem;color:var(--gold);margin-top:.18rem;">Université FJKM Ravelojaona · Moramanga</p>
+          </div>
+        </div>
+        <div class="profile-body" id="profile-view">
+          <div class="profile-field"><div class="pf-label">Prénom</div><div class="pf-value" id="pf-prenom">—</div></div>
+          <div class="profile-field"><div class="pf-label">Nom</div><div class="pf-value" id="pf-nom">—</div></div>
+          <div class="profile-field"><div class="pf-label">N° Étudiant</div><div class="pf-value" id="pf-num">—</div></div>
+          <div class="profile-field"><div class="pf-label">Niveau</div><div class="pf-value" id="pf-year">—</div></div>
+          <div class="profile-field"><div class="pf-label">Email</div><div class="pf-value" id="pf-email" style="color:var(--muted);font-style:italic;">Non renseigné</div></div>
+          <div class="profile-field"><div class="pf-label">Téléphone</div><div class="pf-value" id="pf-tel" style="color:var(--muted);font-style:italic;">Non renseigné</div></div>
+          <div class="profile-field"><div class="pf-label">Biographie</div><div class="pf-value" id="pf-bio" style="color:var(--muted);font-style:italic;">Aucune biographie.</div></div>
+          <div class="profile-field"><div class="pf-label">Mention</div><div class="pf-value">Droit — OniFRa</div></div>
+          <div class="profile-field"><div class="pf-label">Statut</div><div class="pf-value" style="color:var(--online);">● Connecté</div></div>
+          <button class="profile-edit-btn" onclick="toggleEdit(true)">✏ Modifier mon profil</button>
+        </div>
+        <div class="profile-body" id="profile-edit" style="display:none;">
+          <div style="background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.28);padding:.65rem .9rem;margin-bottom:.9rem;font-size:.78rem;color:var(--gold);">§ Mode édition</div>
+          <div class="profile-field" style="flex-direction:column;gap:.32rem;"><div class="pf-label">Prénom</div><input class="edit-input" id="e-prenom" type="text"/></div>
+          <div class="profile-field" style="flex-direction:column;gap:.32rem;"><div class="pf-label">Nom</div><input class="edit-input" id="e-nom" type="text"/></div>
+          <div class="profile-field" style="flex-direction:column;gap:.32rem;"><div class="pf-label">N° Étudiant</div><input class="edit-input" id="e-num" type="text"/></div>
+          <div class="profile-field" style="flex-direction:column;gap:.32rem;"><div class="pf-label">Niveau</div><select class="edit-input" id="e-year"><option value="L1">L1</option><option value="L2">L2</option><option value="L3">L3</option></select></div>
+          <div class="profile-field" style="flex-direction:column;gap:.32rem;"><div class="pf-label">Email</div><input class="edit-input" id="e-email" type="email"/></div>
+          <div class="profile-field" style="flex-direction:column;gap:.32rem;"><div class="pf-label">Téléphone</div><input class="edit-input" id="e-tel" type="tel"/></div>
+          <div class="profile-field" style="flex-direction:column;gap:.32rem;"><div class="pf-label">Biographie</div><textarea class="edit-input" id="e-bio" rows="3"></textarea></div>
+          <div style="display:flex;gap:.7rem;margin-top:.9rem;">
+            <button class="profile-edit-btn" style="flex:1;background:var(--gold);color:var(--navy);" onclick="saveProfile()">💾 Sauvegarder</button>
+            <button class="profile-edit-btn" style="flex:1;background:transparent;color:var(--navy);border:1px solid var(--border);" onclick="toggleEdit(false)">✕ Annuler</button>
+          </div>
+          <div id="save-ok" style="display:none;margin-top:.7rem;padding:.6rem;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.28);color:#16a34a;font-size:.78rem;text-align:center;">✔ Profil mis à jour.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /app -->
+
+<!-- MODAL TOPIC DISCUSSION -->
+<div class="modal-overlay" id="topic-modal">
+  <div class="modal-box">
+    <div class="modal-header"><h3 id="modal-title">Discussion</h3><button class="modal-close" onclick="closeTopicModal()">✕</button></div>
+    <div class="modal-body">
+      <div id="modal-replies-list"></div>
+      <div class="reply-form">
+        <div style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.28rem;">§ Votre réponse</div>
+        <textarea id="reply-input" rows="3" placeholder="Rédigez votre réponse..."></textarea>
+        <div style="display:flex;gap:.55rem;"><button class="btn-primary" onclick="submitReply()">Publier</button><button class="btn-outline" onclick="closeTopicModal()">Annuler</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PROFIL AUTRE UTILISATEUR (lecture seule) -->
+<div class="profil-modal-overlay" id="profil-view-modal">
+  <div class="profil-modal-box">
+    <div class="profil-modal-header"><h3>👤 Profil Étudiant</h3><button class="modal-close" onclick="document.getElementById('profil-view-modal').classList.remove('open')">✕</button></div>
+    <div class="profil-modal-body">
+      <div class="pm-avatar-lg" id="pvm-av"><span id="pvm-av-txt">MR</span></div>
+      <div style="text-align:center;margin-bottom:.9rem;">
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;" id="pvm-name">Mihaja Randria</div>
+        <div style="font-size:.72rem;color:var(--muted);" id="pvm-year">L1 — Première Année</div>
+        <div style="font-size:.72rem;color:var(--online);margin-top:.18rem;" id="pvm-status">● En ligne</div>
+      </div>
+      <div class="pm-field"><div class="pm-label">Niveau</div><div class="pm-value" id="pvm-level">L1</div></div>
+      <div class="pm-field"><div class="pm-label">Mention</div><div class="pm-value">Droit — OniFRa</div></div>
+      <div class="pm-field"><div class="pm-label">Université</div><div class="pm-value">FJKM Ravelojaona · Moramanga</div></div>
+      <div class="pm-field"><div class="pm-label">Biographie</div><div class="pm-value" id="pvm-bio" style="color:var(--muted);font-style:italic;">—</div></div>
+      <div style="margin-top:1rem;display:flex;gap:.6rem;">
+        <button class="btn-primary" style="flex:1;" id="pvm-msg-btn">💬 Envoyer un message</button>
+        <button class="btn-outline" onclick="document.getElementById('profil-view-modal').classList.remove('open')">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AJOUTER ACTU -->
+<div class="modal-overlay" id="actu-modal">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-header"><h3>📣 Nouvelle Annonce</h3><button class="modal-close" onclick="document.getElementById('actu-modal').classList.remove('open')">✕</button></div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:.8rem;">
+      <div style="display:flex;flex-direction:column;gap:.35rem;"><label style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Titre</label><input class="edit-input" id="actu-inp-title" type="text" placeholder="Titre de l'annonce"/></div>
+      <div style="display:flex;flex-direction:column;gap:.35rem;"><label style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Catégorie</label><input class="edit-input" id="actu-inp-tag" type="text" placeholder="Ex: Examen, Conférence, Info..."/></div>
+      <div style="display:flex;flex-direction:column;gap:.35rem;"><label style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Description</label><textarea class="edit-input" id="actu-inp-desc" rows="3" placeholder="Détails de l'annonce..."></textarea></div>
+      <div style="display:flex;gap:.6rem;"><button class="btn-gold" onclick="saveActu()">✓ Publier l'annonce</button><button class="btn-outline" onclick="document.getElementById('actu-modal').classList.remove('open')">Annuler</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE FULLSCREEN -->
+<div class="img-modal" id="img-modal" onclick="closeImgModal()">
+  <span class="img-modal-close">✕</span>
+  <img id="modal-img" src="" alt=""/>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════
+// MOTS DE PASSE VALIDES (format A-NNNN)
+// ════════════════════════════════════════
+const VALID_PASSWORDS = [
+  'A-1234','B-5678','C-0001','D-0332','E-4421',
+  'F-7890','G-1111','H-2222','I-3333','J-4444',
+  'K-5555','L-6666','M-7777','N-8888','O-9999',
+  'P-0000','Q-1357','R-2468','S-1024','T-2048',
+  'U-3072','V-4096','W-5120','X-6144','Y-7168','Z-8192'
+];
+
+// ════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════
+let currentUser = null;
+let selectedYear = '';
+let activeConvId = null;
+let currentForumId = null;
+let currentTopicId = null;
+let msgIntervals = {};
+
+// Utilisateurs simulés connectés (persistants durant la session)
+let sessionUsers = [];
+let onlineUsers = [];
+
+// ════════════════════════════════════════
+// DONNÉES ACTUALIÉS
+// ════════════════════════════════════════
+let actuData = [
+  {id:'a1', day:'04', month:'Mars', tag:'Examen', title:'Planning des examens — fin de semestre', desc:'Les épreuves du 1er semestre débutent le 15 mars.', author:'Administration'},
+  {id:'a2', day:'01', month:'Mars', tag:'Conférence', title:'Conférence sur le Droit malgache des contrats', desc:'Salle B204 — ouverte à tous les niveaux.', author:'Administration'},
+  {id:'a3', day:'26', month:'Fév.', tag:'Ressource', title:'Nouvelles fiches de droit pénal disponibles', desc:'Section Ressources L2.', author:'Administration'},
+  {id:'a4', day:'20', month:'Fév.', tag:'Ouverture', title:'Lancement de la plateforme OniFRa Droit', desc:'Plateforme numérique officielle ouverte à tous.', author:'Administration'},
+];
+
+// ════════════════════════════════════════
+// DONNÉES FORUM
+// ════════════════════════════════════════
+const forums = {
+  l1:{cats:['Méthodologie','Introduction au Droit','Droit Constitutionnel','Institutions','Organisation'],
+    topics:[
+      {id:'l1t1',title:'Méthodologie de la dissertation juridique',cat:'Méthodologie',author:'Mihaja Randria',authorYear:'L1',time:'Aujourd\'hui 10h22',replies:[
+        {id:'r1',author:'Mihaja Randria',year:'L1',text:'La dissertation comporte deux parties avec deux sous-parties. L\'introduction doit accrocher, définir les termes, délimiter et annoncer le plan.',time:'10h22'},
+        {id:'r2',author:'Andry Nomenjanahary',year:'L1',text:'La problématisation est essentielle : il faut poser une question juridique précise à laquelle le devoir répond.',time:'11h05'},
+      ]},
+      {id:'l1t2',title:'Différence entre droit public et droit privé',cat:'Introduction au Droit',author:'Andry Nomenjanahary',authorYear:'L1',time:'Hier 15h30',replies:[
+        {id:'r1',author:'Andry Nomenjanahary',year:'L1',text:'Le droit public régit les rapports État/particuliers ; le droit privé régit les relations entre particuliers.',time:'15h30'},
+      ]},
+      {id:'l1t3',title:'Les sources du droit malgache — hiérarchie des normes',cat:'Droit Constitutionnel',author:'Fanja Rakoto',authorYear:'L1',time:'02 Mars 09h15',replies:[
+        {id:'r1',author:'Fanja Rakoto',year:'L1',text:'Hiérarchie : Constitution > Lois > Décrets > Arrêtés. Les traités ratifiés sont supérieurs aux lois.',time:'09h15'},
+      ]},
+    ]},
+  l2:{cats:['Droit des Obligations','Droit Civil','Droit Pénal','Droit Administratif','Procédure Civile'],
+    topics:[
+      {id:'l2t1',title:'Conditions de validité du contrat',cat:'Droit des Obligations',author:'Fanja Ratsimbazafy',authorYear:'L2',time:'Aujourd\'hui 11h05',replies:[
+        {id:'r1',author:'Fanja Ratsimbazafy',year:'L2',text:'Consentement + Capacité + Objet certain et licite + Cause licite. L\'absence d\'une condition entraîne la nullité.',time:'11h05'},
+        {id:'r2',author:'Harizo Rafaralahy',year:'L2',text:'Nullité absolue (ordre public) vs nullité relative (protection d\'un intérêt particulier).',time:'12h00'},
+      ]},
+      {id:'l2t2',title:'Éléments constitutifs de l\'infraction pénale',cat:'Droit Pénal',author:'Vola Ramanantsoa',authorYear:'L2',time:'01 Mars 14h30',replies:[
+        {id:'r1',author:'Vola Ramanantsoa',year:'L2',text:'Élément légal + matériel + moral. Sans ces trois éléments réunis, pas d\'infraction.',time:'14h30'},
+      ]},
+    ]},
+  l3:{cats:['Droit du Travail','Droit International','Droit des Sociétés','Contrats Spéciaux','Stages & Orientation'],
+    topics:[
+      {id:'l3t1',title:'Candidature Master Droit à Antananarivo',cat:'Stages & Orientation',author:'Toky Rakotondrabe',authorYear:'L3',time:'Aujourd\'hui 09h45',replies:[
+        {id:'r1',author:'Toky Rakotondrabe',year:'L3',text:'Dossier : relevés de notes L1-L2-L3, lettre de motivation (1 page), CV. Recrutement en juin-juillet.',time:'09h45'},
+        {id:'r2',author:'Cynthia Andrianirina',year:'L3',text:'Contactez les Masters directement par email pour les modalités exactes.',time:'10h30'},
+      ]},
+      {id:'l3t2',title:'Stage au tribunal de première instance',cat:'Stages & Orientation',author:'Justin Rasolofo',authorYear:'L3',time:'03 Mars 12h00',replies:[
+        {id:'r1',author:'Justin Rasolofo',year:'L3',text:'Stage très formateur au TPI de Moramanga. Audiences civiles et pénales, rédaction de jugements avec les greffiers.',time:'12h00'},
+        {id:'r2',author:'Toky Rakotondrabe',year:'L3',text:'Comment as-tu obtenu la convention ? Via la faculté ou directement ?',time:'14h15'},
+        {id:'r3',author:'Justin Rasolofo',year:'L3',text:'Via la faculté — le secrétariat dispose de conventions types.',time:'15h00'},
+      ]},
+    ]},
+};
+
+// ════════════════════════════════════════
+// CONVERSATIONS (messages partagés par session)
+// ════════════════════════════════════════
+// La liste des conversations est construite dynamiquement à partir des utilisateurs connectés
+let allMessages = {}; // clé: "userId1_userId2" (trié), valeur: [{from, text/img, time, senderName}]
+
+function convKey(id1, id2){ return [id1,id2].sort().join('_'); }
+
+// Utilisateurs simulés pré-existants (jouent le rôle d'autres étudiants)
+const simulatedUsers = [
+  {id:'sim_mihaja', name:'Mihaja Randria', initials:'MR', year:'L1', color:'#1d4ed8', online:true, bio:'Passionné de droit constitutionnel.'},
+  {id:'sim_fanja', name:'Fanja Ratsimbazafy', initials:'FR', year:'L2', color:'#7c3aed', online:true, bio:'Spécialité droit des obligations.'},
+  {id:'sim_toky', name:'Toky Rakotondrabe', initials:'TR', year:'L3', color:'#065f46', online:true, bio:'Futur juriste en droit international.'},
+  {id:'sim_andry', name:'Andry Nomenjanahary', initials:'AN', year:'L1', color:'#9ca3af', online:false, bio:''},
+  {id:'sim_cynthia', name:'Cynthia Andrianirina', initials:'CA', year:'L3', color:'#b45309', online:false, bio:'Droit du travail et des sociétés.'},
+];
+
+// Initialise messages simulés
+function initSimMessages(){
+  simulatedUsers.forEach(u=>{
+    const key = convKey('me', u.id);
+    if(!allMessages[key]) allMessages[key] = [];
+  });
+  // Quelques messages pré-chargés
+  addMsg('me','sim_mihaja','other','Salut ! Tu as compris le cours sur les sources du droit ?','09h12','Mihaja Randria');
+  addMsg('me','sim_fanja','other','Bonjour ! Tu as la fiche sur les obligations contractuelles ?','08h45','Fanja Ratsimbazafy');
+  addMsg('me','sim_toky','other','Tu postules pour le Master à Tana l\'an prochain ?','Hier','Toky Rakotondrabe');
+}
+function addMsg(u1, u2, from, text, time, senderName, img){
+  const key = convKey(u1, u2);
+  if(!allMessages[key]) allMessages[key]=[];
+  allMessages[key].push({from, text:text||'', time, senderName:senderName||'', img:img||null});
+}
+
+// ════════════════════════════════════════
+// RESSOURCES
+// ════════════════════════════════════════
+const resources = [
+  {id:'r01',icon:'📄',title:'Introduction au Droit',meta:'Cours complet · 4 chapitres',year:'L1',lesson:{sections:[
+    {h:'I. Définition et objet du Droit',content:`<p>Le <strong>Droit</strong> est l'ensemble des règles obligatoires régissant la vie en société, dont le respect est assuré par l'autorité publique.</p><div class="lesson-def">« Le droit est l'ensemble des règles qui régissent les rapports des hommes entre eux et dont le respect est assuré par l'autorité publique. »</div><ul><li>Organiser la société</li><li>Protéger les libertés fondamentales</li><li>Résoudre les conflits pacifiquement</li><li>Assurer la sécurité juridique</li></ul>`},
+    {h:'II. Droit public et Droit privé',content:`<ul><li><strong>Droit Public</strong> : rapports État/particuliers — droit constitutionnel, administratif, fiscal, international public</li><li><strong>Droit Privé</strong> : rapports entre particuliers — droit civil, commercial, du travail, de la famille</li></ul><div class="lesson-def">Le Droit Pénal occupe une place particulière à la frontière des deux branches.</div>`},
+    {h:'III. Les sources du Droit à Madagascar',content:`<ul><li><strong>La Constitution</strong> (2010) : norme suprême, IVème République</li><li><strong>Traités internationaux</strong> ratifiés : supérieurs aux lois</li><li><strong>Les lois</strong> : votées par le Parlement</li><li><strong>Les décrets</strong> : actes du Pouvoir Exécutif</li><li><strong>Les arrêtés</strong> : actes des ministres, préfets, maires</li></ul>`},
+    {h:'IV. Caractères de la règle de Droit',content:`<p>La règle de droit est <strong>générale, abstraite, obligatoire et sanctionnée</strong>. On distingue les règles <em>impératives</em> (ordre public) des règles <em>supplétives</em> (auxquelles les parties peuvent déroger).</p>`},
+  ]}},
+  {id:'r02',icon:'⚖',title:'Droit Constitutionnel',meta:'Institutions & normes · 3 chapitres',year:'L1',lesson:{sections:[
+    {h:'I. La Constitution malgache',content:`<div class="lesson-def">Constitution du 17 novembre 2010 — IVème République de Madagascar.</div><p>Elle définit la forme du gouvernement, organise les pouvoirs publics et proclame les droits et libertés fondamentaux.</p>`},
+    {h:'II. La séparation des pouvoirs',content:`<ul><li><strong>Pouvoir législatif</strong> : vote les lois — Parlement (Assemblée Nationale + Sénat)</li><li><strong>Pouvoir exécutif</strong> : applique les lois — Président + Gouvernement</li><li><strong>Pouvoir judiciaire</strong> : tranche les litiges — tribunaux et cours</li></ul><div class="lesson-article"><strong>Art. 40 de la Constitution :</strong> Le Président de la République est le Chef de l'État, garant de l'unité nationale.</div>`},
+    {h:'III. Droits et libertés fondamentaux',content:`<ul><li>Droit à la vie et à l'intégrité physique</li><li>Liberté d'expression et de la presse</li><li>Droit à l'éducation et à la santé</li><li>Égalité devant la loi</li><li>Droit de propriété</li><li>Liberté de religion et de conscience</li></ul>`},
+  ]}},
+  {id:'r03',icon:'📝',title:'Méthodologie Juridique',meta:'Dissertation & commentaire',year:'L1',lesson:{sections:[
+    {h:'I. La Dissertation Juridique',content:`<p>Plan en deux parties (I et II), deux sous-parties chacune (A et B).</p><ul><li><strong>Introduction</strong> : accroche, définitions, délimitation, problématique, annonce du plan</li><li><strong>Développement</strong> : deux parties équilibrées avec transitions</li></ul><div class="lesson-def">La problématique est la question juridique précise à laquelle le devoir répond.</div>`},
+    {h:'II. Le Commentaire d\'Arrêt',content:`<ul><li>Présentation des faits</li><li>Procédure judiciaire</li><li>Problème de droit</li><li>Solution retenue</li><li>Analyse et portée de la décision</li></ul>`},
+    {h:'III. Le Cas Pratique — Méthode du syllogisme',content:`<div class="lesson-def">Majeure (règle de droit) + Mineure (faits de l'espèce) = Conclusion (solution juridique)</div><ul><li>Identifier le problème de droit</li><li>Rappeler la règle applicable</li><li>Appliquer au cas concret</li><li>Conclure juridiquement</li></ul>`},
+  ]}},
+  {id:'r04',icon:'📜',title:'Droit des Obligations',meta:'Théorie générale du contrat',year:'L2',lesson:{sections:[
+    {h:'I. Le Contrat — Définition',content:`<p>Accord de volontés destiné à créer, modifier, transmettre ou éteindre des obligations. Classification : synallagmatique/unilatéral, onéreux/gratuit, consensuel/solennel/réel.</p>`},
+    {h:'II. Conditions de validité',content:`<ul><li><strong>Consentement</strong> : libre (sans violence), éclairé (sans erreur ni dol)</li><li><strong>Capacité</strong> juridique des parties</li><li><strong>Objet</strong> : certain, possible et licite</li><li><strong>Cause</strong> : licite et morale</li></ul><div class="lesson-def">Vices du consentement : erreur, dol, violence → nullité relative.</div>`},
+    {h:'III. Effets du contrat',content:`<ul><li><strong>Force obligatoire</strong> : pacta sunt servanda</li><li><strong>Effet relatif</strong> : res inter alios acta</li><li><strong>Inexécution</strong> : exécution forcée ou dommages-intérêts ou résolution</li></ul>`},
+  ]}},
+  {id:'r05',icon:'🔒',title:'Droit Pénal Général',meta:'Infractions & sanctions',year:'L2',lesson:{sections:[
+    {h:'I. Principes fondamentaux',content:`<ul><li><strong>Légalité criminelle</strong> : nullum crimen, nulla poena sine lege</li><li><strong>Non-rétroactivité</strong> sauf loi plus douce</li><li><strong>Personnalité des peines</strong></li><li><strong>Présomption d'innocence</strong></li></ul>`},
+    {h:'II. Classification des infractions',content:`<ul><li><strong>Crimes</strong> : Cour criminelle (meurtre, viol...)</li><li><strong>Délits</strong> : Tribunal correctionnel (vol, escroquerie...)</li><li><strong>Contraventions</strong> : Tribunal de simple police</li></ul>`},
+    {h:'III. Éléments constitutifs',content:`<ul><li><strong>Légal</strong> : texte d'incrimination</li><li><strong>Matériel</strong> : acte ou omission extérieure</li><li><strong>Moral</strong> : intention ou faute</li></ul><div class="lesson-def">L'absence d'un seul élément exclut la qualification d'infraction.</div>`},
+  ]}},
+  {id:'r06',icon:'🏛',title:'Droit Administratif',meta:'Actes & contentieux administratif',year:'L2',lesson:{sections:[
+    {h:'I. Les actes administratifs',content:`<ul><li><strong>Actes réglementaires</strong> : portée générale (décrets, arrêtés)</li><li><strong>Actes individuels</strong> : personnes désignées (permis, autorisations)</li></ul><div class="lesson-def">Principe de légalité : l'Administration doit agir conformément aux lois.</div>`},
+    {h:'II. Le contentieux administratif',content:`<ul><li><strong>REP</strong> (Recours pour Excès de Pouvoir) : annulation d'un acte illégal</li><li><strong>Plein contentieux</strong> : indemnisation ou modification</li></ul><p>Délai de recours : <strong>deux mois</strong> à compter de la notification ou publication.</p>`},
+  ]}},
+  {id:'r07',icon:'👷',title:'Droit du Travail',meta:'Code du travail malgache',year:'L3',lesson:{sections:[
+    {h:'I. Le contrat de travail',content:`<p>Convention par laquelle un salarié met son activité à disposition d'un employeur moyennant rémunération, <strong>sous lien de subordination</strong>.</p><ul><li>CDI : forme normale</li><li>CDD : d'exception, durée maximale 2 ans à Madagascar</li><li>Contrat saisonnier</li></ul><div class="lesson-def">Le lien de subordination est l'élément distinctif du contrat de travail.</div>`},
+    {h:'II. Rupture et protection',content:`<ul><li><strong>Démission</strong> : initiative claire et non équivoque du salarié</li><li><strong>Licenciement</strong> : cause réelle et sérieuse, préavis, indemnité légale</li></ul><p>Protections : 40h/semaine, 2,5 jours de congé par mois, protection des femmes enceintes et délégués du personnel.</p>`},
+  ]}},
+  {id:'r08',icon:'🌍',title:'Droit International Privé',meta:'Conflits de lois & juridictions',year:'L3',lesson:{sections:[
+    {h:'I. Objet et méthode',content:`<p>Le DIP régit les situations comportant un <strong>élément d'extranéité</strong>. Sa méthode : la règle de conflit de lois bilatérale.</p>`},
+    {h:'II. La règle de conflit',content:`<ul><li><strong>Qualification</strong> : rattacher la situation à une catégorie</li><li><strong>Rattachement</strong> : identifier le critère (nationalité, lieu...)</li><li><strong>Désignation</strong> : appliquer la loi désignée</li></ul><div class="lesson-def">Statut personnel → loi nationale · Immeuble → lex rei sitae · Contrat → loi d'autonomie</div>`},
+    {h:'III. Compétence internationale',content:`<ul><li>Règle générale : tribunal du domicile du défendeur</li><li>Contrat : tribunal du lieu d'exécution</li><li>Jugements étrangers : reconnaissance via exequatur</li></ul>`},
+  ]}},
+  {id:'r09',icon:'🏢',title:'Droit des Sociétés',meta:'SA, SARL, SNC — Madagascar',year:'L3',lesson:{sections:[
+    {h:'I. La société — Éléments constitutifs',content:`<ul><li><strong>Apports</strong> : en numéraire, en nature, en industrie</li><li><strong>Partage des bénéfices et pertes</strong></li><li><strong>Affectio societatis</strong> : volonté de collaborer sur pied d'égalité</li></ul>`},
+    {h:'II. Formes principales à Madagascar',content:`<ul><li><strong>SARL</strong> : responsabilité limitée aux apports</li><li><strong>SA</strong> : capital en actions, grandes entreprises</li><li><strong>SNC</strong> : responsabilité solidaire et indéfinie</li><li><strong>SAS</strong> : grande liberté statutaire</li></ul><div class="lesson-def">Madagascar a adopté l'Acte Uniforme OHADA sur le droit des sociétés commerciales.</div>`},
+  ]}},
+];
+
+// ════════════════════════════════════════
+// AUTH
+// ════════════════════════════════════════
+function selectYear(el){
+  document.querySelectorAll('.year-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  selectedYear = el.dataset.year;
+}
+
+function validatePassword(pwd){
+  // Format : A-NNNN (lettre majuscule, tiret, 4 chiffres)
+  if(!/^[A-Z]-\d{4}$/.test(pwd)) return false;
+  return VALID_PASSWORDS.includes(pwd);
+}
+
+function doLogin(){
+  const prenom = document.getElementById('inp-prenom').value.trim();
+  const nom    = document.getElementById('inp-nom').value.trim();
+  const num    = document.getElementById('inp-num').value.trim();
+  const pass   = document.getElementById('inp-pass').value.trim().toUpperCase();
+  const errEl  = document.getElementById('login-error');
+
+  if(!prenom||!nom||!num||!selectedYear){
+    errEl.textContent='⚠ Veuillez remplir tous les champs et sélectionner votre niveau.';
+    errEl.style.display='block'; return;
+  }
+  if(!validatePassword(pass)){
+    errEl.textContent='⚠ Mot de passe incorrect. Format requis : A-0000 (lettre + 4 chiffres). Accès refusé.';
+    errEl.style.display='block'; return;
+  }
+  errEl.style.display='none';
+
+  currentUser = {
+    id: 'me',
+    prenom, nom, num,
+    year: selectedYear,
+    fullName: prenom+' '+nom,
+    initials: (prenom[0]+(nom[0]||'')).toUpperCase(),
+    email:'', tel:'', bio:'',
+    avatarSrc: null,
+    color: '#'+Math.floor(Math.random()*0x777777+0x444444).toString(16),
+    online: true,
+  };
+
+  // Ajouter aux utilisateurs de session
+  sessionUsers.push({...currentUser});
+  onlineUsers = [...simulatedUsers.filter(u=>u.online), currentUser];
+
+  initSimMessages();
+  buildApp();
+  sendLoginNotification();
+
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').style.display='flex';
+  showToast('Bienvenue '+prenom+' ! Connexion réussie.');
+}
+
+function sendLoginNotification(){
+  // Envoi automatique via image invisible (technique mailto silencieuse)
+  // En HTML pur, on utilise un iframe silencieux avec mailto
+  const subject = encodeURIComponent('[OniFRa Droit] Nouvelle connexion étudiant');
+  const body = encodeURIComponent(
+    'NOUVELLE CONNEXION — Plateforme Mention Droit OniFRa\n\n'+
+    'Prénom      : '+currentUser.prenom+'\n'+
+    'Nom         : '+currentUser.nom+'\n'+
+    'N° Étudiant : '+currentUser.num+'\n'+
+    'Niveau      : '+currentUser.year+'\n'+
+    'Date/Heure  : '+new Date().toLocaleString('fr-FR')+'\n\n'+
+    'Université FJKM Ravelojaona — Moramanga, Madagascar\n'+
+    'Plateforme OniFRa Droit'
+  );
+  // Créer un lien invisible et le déclencher automatiquement
+  const a = document.createElement('a');
+  a.href = 'mailto:valisoarass@gmail.com?subject='+subject+'&body='+body;
+  a.style.display='none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>document.body.removeChild(a), 500);
+}
+
+function doLogout(){
+  currentUser=null; selectedYear=''; activeConvId=null;
+  Object.values(msgIntervals).forEach(clearInterval);
+  msgIntervals={};
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('app').style.display='none';
+  ['inp-prenom','inp-nom','inp-num','inp-pass'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('.year-btn').forEach(b=>b.classList.remove('active'));
+}
+
+// ════════════════════════════════════════
+// BUILD APP
+// ════════════════════════════════════════
+function buildApp(){
+  updateTopbar();
+  updateProfileView();
+  renderActuList();
+  renderMembersList();
+  buildForums();
+  buildConvList();
+  buildResources();
+  // Simuler activité des autres utilisateurs
+  startSimulatedActivity();
+}
+
+function updateTopbar(){
+  const av = document.getElementById('top-av');
+  if(currentUser.avatarSrc){
+    av.innerHTML=`<img src="${currentUser.avatarSrc}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>`;
+  } else {
+    av.innerHTML=`<span id="top-av-txt">${currentUser.initials}</span>`;
+  }
+  document.getElementById('top-name').textContent = currentUser.fullName;
+  document.getElementById('top-year').textContent = currentUser.year+' · Droit';
+}
+
+// ════════════════════════════════════════
+// ACTUALITÉS MODIFIABLES
+// ════════════════════════════════════════
+function renderActuList(){
+  const el = document.getElementById('actu-list');
+  if(!el) return;
+  const months = ['','Jan.','Fév.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
+  el.innerHTML = actuData.map(a=>`
+    <div class="actu-item" id="actu-${a.id}">
+      <div class="actu-date">${a.day}<span>${a.month}</span></div>
+      <div style="flex:1;">
+        <span class="actu-tag">${esc(a.tag)}</span>
+        <div class="actu-title-text">${esc(a.title)}</div>
+        <div class="actu-desc-text">${esc(a.desc)}</div>
+        <div style="display:flex;gap:.4rem;margin-top:.35rem;">
+          <button class="btn-sm" onclick="editActu('${a.id}')">✏</button>
+          <button class="btn-sm danger" onclick="deleteActu('${a.id}')">🗑</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openAddActu(){
+  ['actu-inp-title','actu-inp-tag','actu-inp-desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('actu-modal').classList.add('open');
+}
+
+function saveActu(){
+  const title = document.getElementById('actu-inp-title').value.trim();
+  const tag   = document.getElementById('actu-inp-tag').value.trim()||'Info';
+  const desc  = document.getElementById('actu-inp-desc').value.trim();
+  if(!title){showToast('⚠ Saisissez un titre.'); return;}
+  const now = new Date();
+  const months=['','Jan.','Fév.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
+  actuData.unshift({id:'a'+Date.now(), day:String(now.getDate()).padStart(2,'0'), month:months[now.getMonth()+1], tag, title, desc, author:currentUser.fullName});
+  document.getElementById('actu-modal').classList.remove('open');
+  renderActuList();
+  showToast('Annonce publiée !');
+}
+
+function editActu(id){
+  const a = actuData.find(x=>x.id===id);
+  if(!a) return;
+  const newTitle = prompt('Modifier le titre :', a.title);
+  if(newTitle===null) return;
+  const newDesc = prompt('Modifier la description :', a.desc);
+  if(newDesc===null) return;
+  a.title = newTitle.trim()||a.title;
+  a.desc  = newDesc.trim()||a.desc;
+  renderActuList();
+  showToast('Annonce modifiée.');
+}
+
+function deleteActu(id){
+  if(!confirm('Supprimer cette annonce ?')) return;
+  actuData = actuData.filter(a=>a.id!==id);
+  renderActuList();
+  showToast('Annonce supprimée.');
+}
+
+// ════════════════════════════════════════
+// MEMBRES EN LIGNE
+// ════════════════════════════════════════
+function renderMembersList(){
+  const el = document.getElementById('members-list');
+  if(!el) return;
+  const online = simulatedUsers.filter(u=>u.online);
+  const offline = simulatedUsers.filter(u=>!u.online);
+  const all = [...online, ...offline];
+  // On n'affiche pas les autres utilisateurs réels de session (simulé)
+  const total = online.length + 1; // +1 pour l'utilisateur courant
+  document.getElementById('connected-count').textContent = total;
+  document.getElementById('online-count-badge').textContent = '● '+total+' en ligne';
+
+  el.innerHTML = `
+    <div class="member-item" onclick="openMyProfil()">
+      <div class="m-av" style="background:${currentUser.color}">${currentUser.avatarSrc?`<img src="${currentUser.avatarSrc}"/>`:'<span>'+currentUser.initials+'</span>'}</div>
+      <div><div class="m-name">${esc(currentUser.fullName)} <span style="font-size:.6rem;color:var(--gold);">(vous)</span></div><div class="m-year">${currentUser.year}</div></div>
+      <div class="m-dot-on"></div>
+    </div>
+    `+all.map(u=>`
+    <div class="member-item" onclick="viewMemberProfil('${u.id}')">
+      <div class="m-av" style="background:${u.color}">${u.initials}</div>
+      <div><div class="m-name">${u.name}</div><div class="m-year">${u.year}</div></div>
+      <div class="${u.online?'m-dot-on':'m-dot-off'}"></div>
+    </div>`).join('');
+}
+
+function openMyProfil(){
+  showTab('profil', document.querySelector('.tab-btn:last-child'));
+}
+
+function viewMemberProfil(uid){
+  const u = simulatedUsers.find(x=>x.id===uid);
+  if(!u) return;
+  const modal = document.getElementById('profil-view-modal');
+  document.getElementById('pvm-av-txt').textContent = u.initials;
+  document.getElementById('pvm-av').style.background = u.color;
+  document.getElementById('pvm-name').textContent = u.name;
+  document.getElementById('pvm-year').textContent = u.year+' — Licence de Droit';
+  document.getElementById('pvm-level').textContent = u.year;
+  document.getElementById('pvm-status').textContent = u.online?'● En ligne':'○ Hors ligne';
+  document.getElementById('pvm-status').style.color = u.online?'var(--online)':'var(--muted)';
+  document.getElementById('pvm-bio').textContent = u.bio||'Aucune biographie.';
+  document.getElementById('pvm-msg-btn').onclick = ()=>{ modal.classList.remove('open'); openChatWith(u.id); };
+  modal.classList.add('open');
+}
+
+// ════════════════════════════════════════
+// TABS
+// ════════════════════════════════════════
+function showTab(name, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(name==='messages') document.getElementById('msg-badge').style.display='none';
+}
+
+// ════════════════════════════════════════
+// FORUMS
+// ════════════════════════════════════════
+function buildForums(){
+  ['l1','l2','l3'].forEach(fid=>renderForum(fid));
+}
+
+function renderForum(fid){
+  const forum = forums[fid];
+  const container = document.getElementById('forum-'+fid);
+  container.innerHTML = `
+    <div class="new-topic-bar">
+      <input type="text" class="f-title" placeholder="§ Titre du nouveau sujet..." id="nt-title-${fid}"/>
+      <select class="f-cat" id="nt-cat-${fid}">${forum.cats.map(c=>`<option>${c}</option>`).join('')}</select>
+      <button class="btn-gold" onclick="addTopic('${fid}')">+ Nouveau sujet</button>
+    </div>
+    <div class="card" style="padding:0;">
+      <table class="topic-table">
+        <thead><tr><th>§ Sujet</th><th>Auteur</th><th>Rép.</th><th>Dernière activité</th></tr></thead>
+        <tbody id="tbody-${fid}">
+          ${forum.topics.map(t=>renderTopicRow(t,fid)).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderTopicRow(t,fid){
+  return `<tr id="row-${t.id}">
+    <td>
+      <div class="topic-title-cell" onclick="openTopicModal('${fid}','${t.id}')">${esc(t.title)}</div>
+      <div class="topic-meta">Catégorie : ${t.cat}</div>
+      <div class="topic-actions">
+        <button class="btn-sm" onclick="editTopicTitle('${fid}','${t.id}')">✏ Modifier</button>
+        <button class="btn-sm danger" onclick="deleteTopic('${fid}','${t.id}')">🗑 Supprimer</button>
+      </div>
+    </td>
+    <td style="font-size:.78rem;">${esc(t.author)} <span style="font-size:.66rem;color:var(--muted);">(${t.authorYear})</span></td>
+    <td><span class="replies-badge">${t.replies.length}</span></td>
+    <td style="font-size:.72rem;color:var(--muted);">${t.time}</td>
+  </tr>`;
+}
+
+function addTopic(fid){
+  const titleEl = document.getElementById('nt-title-'+fid);
+  const catEl = document.getElementById('nt-cat-'+fid);
+  const title = titleEl.value.trim();
+  if(!title){showToast('⚠ Saisissez un titre.'); return;}
+  const now = new Date();
+  const time = 'Aujourd\'hui '+now.getHours()+'h'+(now.getMinutes()<10?'0':'')+now.getMinutes();
+  const newId = fid+'t'+Date.now();
+  const topic = {id:newId,title,cat:catEl.value,author:currentUser.fullName,authorYear:currentUser.year,time,
+    replies:[{id:'r0',author:currentUser.fullName,year:currentUser.year,text:'(Sujet créé par '+currentUser.fullName+')',time}]};
+  forums[fid].topics.unshift(topic);
+  const tbody = document.getElementById('tbody-'+fid);
+  tbody.insertAdjacentHTML('afterbegin', renderTopicRow(topic, fid));
+  titleEl.value='';
+  showToast('Sujet ajouté !');
+}
+
+function editTopicTitle(fid, tid){
+  const topic = forums[fid].topics.find(t=>t.id===tid);
+  if(!topic) return;
+  const newTitle = prompt('Modifier le titre :', topic.title);
+  if(!newTitle||!newTitle.trim()) return;
+  topic.title = newTitle.trim();
+  const cell = document.querySelector('#row-'+tid+' .topic-title-cell');
+  if(cell) cell.textContent = newTitle.trim();
+  showToast('Titre modifié.');
+}
+
+function deleteTopic(fid, tid){
+  if(!confirm('Supprimer ce sujet ?')) return;
+  forums[fid].topics = forums[fid].topics.filter(t=>t.id!==tid);
+  document.getElementById('row-'+tid)?.remove();
+  showToast('Sujet supprimé.');
+}
+
+// TOPIC MODAL
+let curForum='', curTopic='';
+function openTopicModal(fid, tid){
+  curForum=fid; curTopic=tid;
+  const topic = forums[fid].topics.find(t=>t.id===tid);
+  if(!topic) return;
+  document.getElementById('modal-title').textContent='§ '+topic.title;
+  document.getElementById('reply-input').value='';
+  renderModalReplies(topic);
+  document.getElementById('topic-modal').classList.add('open');
+}
+function closeTopicModal(){ document.getElementById('topic-modal').classList.remove('open'); }
+function renderModalReplies(topic){
+  document.getElementById('modal-replies-list').innerHTML = topic.replies.map((r,i)=>`
+    <div class="reply-item" id="repl-${r.id}">
+      <div class="reply-author">${esc(r.author)} <span class="reply-year-tag">${r.year}</span>
+        ${r.author===currentUser.fullName?`<span style="font-size:.6rem;padding:.08rem .38rem;border:1px solid var(--border);color:var(--muted);cursor:pointer;margin-left:.4rem;" onclick="editReply('${r.id}',${i})">✏</span>`:''}
+      </div>
+      <div class="reply-text" id="rt-${r.id}">${esc(r.text)}</div>
+      <div class="reply-time">${r.time}</div>
+    </div>`).join('');
+}
+function editReply(rid, idx){
+  const topic = forums[curForum].topics.find(t=>t.id===curTopic);
+  const r = topic.replies[idx];
+  const newText = prompt('Modifier votre réponse :', r.text);
+  if(!newText||!newText.trim()) return;
+  r.text = newText.trim();
+  document.getElementById('rt-'+rid).textContent = newText.trim();
+  showToast('Réponse modifiée.');
+}
+function submitReply(){
+  const text = document.getElementById('reply-input').value.trim();
+  if(!text){showToast('⚠ Écrivez une réponse.'); return;}
+  const topic = forums[curForum].topics.find(t=>t.id===curTopic);
+  const now=new Date();
+  const time=now.getHours()+'h'+(now.getMinutes()<10?'0':'')+now.getMinutes();
+  const rid='r'+Date.now();
+  topic.replies.push({id:rid,author:currentUser.fullName,year:currentUser.year,text,time});
+  topic.time='Aujourd\'hui '+time;
+  renderModalReplies(topic);
+  document.getElementById('reply-input').value='';
+  const badge=document.querySelector('#row-'+curTopic+' .replies-badge');
+  if(badge) badge.textContent=topic.replies.length;
+  const lastCell = document.querySelector('#row-'+curTopic+' td:last-child');
+  if(lastCell) lastCell.textContent='Aujourd\'hui '+time;
+  showToast('Réponse publiée.');
+}
+
+// ════════════════════════════════════════
+// MESSAGERIE — STYLE MESSENGER/WHATSAPP
+// ════════════════════════════════════════
+function buildConvList(){
+  const list = document.getElementById('conv-list');
+  // L'utilisateur courant peut parler aux utilisateurs simulés
+  list.innerHTML = simulatedUsers.map(u=>{
+    const key = convKey('me', u.id);
+    const msgs = allMessages[key]||[];
+    const last = msgs.length ? msgs[msgs.length-1] : null;
+    const unread = msgs.filter(m=>m.from==='other'&&!m.read).length;
+    return `<div class="conv-item ${u.id===activeConvId?'active':''}" id="conv-${u.id}" onclick="openChatWith('${u.id}')">
+      <div class="conv-av" style="background:${u.color}">${u.initials}${u.online?'<div class="conv-online-dot"></div>':''}</div>
+      <div class="conv-info">
+        <div class="conv-name">${u.name}</div>
+        <div class="conv-preview">${last?(last.from==='me'?'Vous : ':'')+last.text.substring(0,35)+(last.text.length>35?'...':''):'...'}</div>
+      </div>
+      <div class="conv-meta">
+        <div class="conv-time">${last?last.time:''}</div>
+        ${unread>0?`<div class="conv-unread-badge">${unread}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterConvs(q){
+  document.querySelectorAll('.conv-item').forEach(el=>{
+    const n=el.querySelector('.conv-name')?.textContent.toLowerCase()||'';
+    el.style.display=n.includes(q.toLowerCase())?'':'none';
+  });
+}
+
+function openChatWith(uid){
+  activeConvId = uid;
+  const u = simulatedUsers.find(x=>x.id===uid);
+  if(!u) return;
+
+  document.getElementById('chat-placeholder').style.display='none';
+  const ca = document.getElementById('chat-active');
+  ca.style.display='flex'; ca.style.flexDirection='column';
+
+  // Header
+  document.getElementById('ch-av').style.background = u.color;
+  document.getElementById('ch-av-txt').textContent = u.initials;
+  document.getElementById('ch-name').textContent = u.name;
+  document.getElementById('ch-status').textContent = u.online?'● En ligne':'○ Hors ligne';
+  document.getElementById('ch-status').style.color = u.online?'var(--online)':'var(--muted)';
+  document.getElementById('ch-year').textContent = u.year+' — Droit';
+
+  // Marquer comme lus
+  const key = convKey('me', uid);
+  (allMessages[key]||[]).forEach(m=>{ if(m.from==='other') m.read=true; });
+
+  renderChatMessages(uid);
+  buildConvList();
+  showTab('messages', document.getElementById('tab-msg-btn'));
+  document.getElementById('chat-input').focus();
+}
+
+function renderChatMessages(uid){
+  const key = convKey('me', uid);
+  const msgs = allMessages[key]||[];
+  const container = document.getElementById('chat-messages');
+  container.innerHTML='<div class="msg-day-sep">Aujourd\'hui</div>';
+  msgs.forEach(m=>{
+    const grp = document.createElement('div');
+    grp.className='msg-grp '+(m.from==='me'?'me':'other');
+    if(m.from==='other'){
+      const sn=document.createElement('div');sn.className='msg-grp-name';sn.textContent=m.senderName||'';grp.appendChild(sn);
+    }
+    const bubble=document.createElement('div');bubble.className='msg-bubble';
+    if(m.img){
+      const img=document.createElement('img');img.src=m.img;img.className='msg-img-preview';img.onclick=()=>openImgModal(m.img);bubble.appendChild(img);
+    } else {
+      bubble.textContent=m.text;
+    }
+    const t=document.createElement('div');t.className='msg-time';t.textContent=m.time;bubble.appendChild(t);
+    grp.appendChild(bubble);container.appendChild(grp);
+  });
+  container.scrollTop=container.scrollHeight;
+}
+
+function sendMessage(){
+  const input=document.getElementById('chat-input');
+  const text=input.value.trim();
+  if(!text||!activeConvId) return;
+  const now=new Date();
+  const time=now.getHours()+'h'+(now.getMinutes()<10?'0':'')+now.getMinutes();
+  addMsg('me',activeConvId,'me',text,time,'Vous');
+  input.value=''; input.style.height='auto';
+  renderChatMessages(activeConvId);
+  buildConvList();
+  // Simuler réponse après délai aléatoire (1.5 à 4 secondes) — effet "typing"
+  if(simulatedUsers.find(u=>u.id===activeConvId)?.online){
+    showTypingIndicator();
+    const delay = 1500 + Math.random()*2500;
+    setTimeout(()=>{
+      hideTypingIndicator();
+      const u = simulatedUsers.find(x=>x.id===activeConvId);
+      const replies=[
+        'Merci pour cette information !',
+        'Très intéressant, je note.',
+        'Je vais vérifier de mon côté.',
+        'On en parle demain à la bibliothèque ?',
+        'D\'accord, merci !',
+        'Tu as d\'autres ressources sur ce sujet ?',
+        'Je transmets à mes camarades de promo.',
+        'C\'est exactement ce que je cherchais !',
+        'Excellent ! On pourrait faire un groupe de révision ?',
+        'Merci, très utile pour les examens.',
+      ];
+      const reply = replies[Math.floor(Math.random()*replies.length)];
+      const t2=new Date();const time2=t2.getHours()+'h'+(t2.getMinutes()<10?'0':'')+t2.getMinutes();
+      addMsg('me',activeConvId,'other',reply,time2,u?u.name:'');
+      if(activeConvId===activeConvId) renderChatMessages(activeConvId);
+      buildConvList();
+      // Notification badge si pas sur onglet messages
+      const msgPanel=document.getElementById('panel-messages');
+      if(!msgPanel.classList.contains('active')){
+        const badge=document.getElementById('msg-badge');
+        badge.style.display='flex';
+        badge.textContent=parseInt(badge.textContent||0)+1;
+      }
+    }, delay);
+  }
+}
+
+function showTypingIndicator(){
+  const container=document.getElementById('chat-messages');
+  const el=document.createElement('div');
+  el.className='msg-grp other';el.id='typing-indicator';
+  el.innerHTML='<div class="msg-typing"><div class="typing-dots"><span></span><span></span><span></span></div> en train d\'écrire...</div>';
+  container.appendChild(el);container.scrollTop=container.scrollHeight;
+}
+function hideTypingIndicator(){
+  document.getElementById('typing-indicator')?.remove();
+}
+
+function sendImage(input){
+  if(!input.files[0]||!activeConvId) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const now=new Date();const time=now.getHours()+'h'+(now.getMinutes()<10?'0':'')+now.getMinutes();
+    addMsg('me',activeConvId,'me','',time,'Vous',e.target.result);
+    renderChatMessages(activeConvId);buildConvList();
+  };
+  r.readAsDataURL(input.files[0]);input.value='';
+}
+
+function handleMsgKey(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();} }
+function autoResizeInput(el){ el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,88)+'px'; }
+
+// Simuler activité périodique des utilisateurs
+function startSimulatedActivity(){
+  // Toutes les 30-90 secondes, un utilisateur en ligne "envoie un message" si une conv est ouverte
+  msgIntervals['activity'] = setInterval(()=>{
+    if(!activeConvId) return;
+    const u = simulatedUsers.find(x=>x.id===activeConvId&&x.online);
+    if(!u) return;
+    // 20% de chance d'envoyer un message spontané
+    if(Math.random()>0.2) return;
+    const spontane=[
+      'Tu es disponible pour réviser ensemble cette semaine ?',
+      'J\'ai partagé une fiche dans les ressources.',
+      'Tu as vu la nouvelle annonce sur les examens ?',
+      'On forme un groupe WhatsApp pour les révisions ?',
+    ];
+    const text=spontane[Math.floor(Math.random()*spontane.length)];
+    const now=new Date();const time=now.getHours()+'h'+(now.getMinutes()<10?'0':'')+now.getMinutes();
+    addMsg('me',activeConvId,'other',text,time,u.name);
+    renderChatMessages(activeConvId);buildConvList();
+  }, 45000);
+}
+
+// ════════════════════════════════════════
+// RESSOURCES & LEÇONS
+// ════════════════════════════════════════
+function buildResources(){ filterRes('all', document.querySelector('.res-tab')); }
+function filterRes(level, btn){
+  document.querySelectorAll('.res-tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const filtered = level==='all'?resources:resources.filter(r=>r.year.includes(level));
+  document.getElementById('resources-grid').innerHTML = filtered.map(r=>`
+    <div class="resource-card" onclick="openLesson('${r.id}')">
+      <div class="res-icon">${r.icon}</div>
+      <div class="res-title">${r.title}</div>
+      <div class="res-meta">${r.meta}</div>
+      <div class="res-year-tag">${r.year}</div>
+    </div>`).join('');
+}
+function openLesson(rid){
+  const res=resources.find(r=>r.id===rid);
+  if(!res) return;
+  document.getElementById('lesson-title').textContent='⚖ '+res.title;
+  document.getElementById('lesson-content').innerHTML=res.lesson.sections.map(s=>`<div class="lesson-sec"><h3>${s.h}</h3>${s.content}</div>`).join('');
+  document.getElementById('lesson-modal').classList.add('open');
+}
+function closeLessonModal(){ document.getElementById('lesson-modal').classList.remove('open'); }
+
+// ════════════════════════════════════════
+// PROFIL
+// ════════════════════════════════════════
+function updateProfileView(){
+  document.getElementById('pav-txt').textContent=currentUser.initials;
+  document.getElementById('prf-name').textContent=currentUser.fullName;
+  document.getElementById('prf-level').textContent=currentUser.year+' — Mention Droit';
+  document.getElementById('pf-prenom').textContent=currentUser.prenom;
+  document.getElementById('pf-nom').textContent=currentUser.nom;
+  document.getElementById('pf-num').textContent=currentUser.num;
+  document.getElementById('pf-year').textContent=currentUser.year;
+  document.getElementById('pf-email').textContent=currentUser.email||'Non renseigné';
+  document.getElementById('pf-email').style.fontStyle=currentUser.email?'normal':'italic';
+  document.getElementById('pf-tel').textContent=currentUser.tel||'Non renseigné';
+  document.getElementById('pf-tel').style.fontStyle=currentUser.tel?'normal':'italic';
+  document.getElementById('pf-bio').textContent=currentUser.bio||'Aucune biographie.';
+  document.getElementById('pf-bio').style.fontStyle=currentUser.bio?'normal':'italic';
+}
+function toggleEdit(editing){
+  document.getElementById('profile-view').style.display=editing?'none':'block';
+  document.getElementById('profile-edit').style.display=editing?'block':'none';
+  document.getElementById('save-ok').style.display='none';
+  if(editing){
+    document.getElementById('e-prenom').value=currentUser.prenom||'';
+    document.getElementById('e-nom').value=currentUser.nom||'';
+    document.getElementById('e-num').value=currentUser.num||'';
+    document.getElementById('e-year').value=currentUser.year||'L1';
+    document.getElementById('e-email').value=currentUser.email||'';
+    document.getElementById('e-tel').value=currentUser.tel||'';
+    document.getElementById('e-bio').value=currentUser.bio||'';
+  }
+}
+function saveProfile(){
+  const p=document.getElementById('e-prenom').value.trim()||currentUser.prenom;
+  const n=document.getElementById('e-nom').value.trim()||currentUser.nom;
+  currentUser={...currentUser,prenom:p,nom:n,
+    num:document.getElementById('e-num').value.trim()||currentUser.num,
+    year:document.getElementById('e-year').value,
+    email:document.getElementById('e-email').value.trim(),
+    tel:document.getElementById('e-tel').value.trim(),
+    bio:document.getElementById('e-bio').value.trim(),
+    fullName:p+' '+n,initials:(p[0]+(n[0]||'')).toUpperCase()};
+  updateTopbar();updateProfileView();
+  document.getElementById('save-ok').style.display='block';
+  setTimeout(()=>toggleEdit(false),1300);
+  showToast('Profil mis à jour !');
+}
+function changeAvatar(input){
+  if(!input.files[0]) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    currentUser.avatarSrc=e.target.result;
+    const img=document.getElementById('pav-img');
+    img.src=e.target.result;img.style.display='block';
+    document.getElementById('pav-txt').style.display='none';
+    updateTopbar();
+  };
+  r.readAsDataURL(input.files[0]);input.value='';
+}
+
+// ════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════
+function openImgModal(src){ document.getElementById('modal-img').src=src; document.getElementById('img-modal').classList.add('open'); }
+function closeImgModal(){ document.getElementById('img-modal').classList.remove('open'); }
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+function esc(str){ return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// Leçon modal HTML inclus inline
+document.body.insertAdjacentHTML('beforeend',`
+<div class="lesson-modal" id="lesson-modal">
+  <div class="lesson-box">
+    <div class="lesson-header"><h2 id="lesson-title">Leçon</h2><button class="lesson-close" onclick="closeLessonModal()">✕</button></div>
+    <div class="lesson-content" id="lesson-content"></div>
+    <div class="lesson-nav"><button class="btn-outline" onclick="closeLessonModal()">← Retour</button><button class="btn-primary" onclick="closeLessonModal()">Terminer ✓</button></div>
+  </div>
+</div>`);
+</script>
+</body>
+</html>
